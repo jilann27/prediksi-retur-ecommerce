@@ -1,0 +1,333 @@
+{
+  "model": {
+    "nama": "Random Forest",
+    "params": {
+      "n_estimators": 300,
+      "min_samples_leaf": 10,
+      "max_features": 0.3,
+      "max_depth": 10,
+      "class_weight": "balanced_subsample"
+    },
+    "n_latih": 15326,
+    "n_uji": 3832
+  },
+  "metrik_uji": {
+    "Accuracy": 0.8419,
+    "Precision": 0.6571,
+    "Recall": 0.7683,
+    "F1-score": 0.7084
+  },
+  "confusion_matrix": {
+    "tn": 2490,
+    "fp": 384,
+    "fn": 222,
+    "tp": 736
+  },
+  "perbandingan": [
+    {
+      "Skenario": "Direct",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9136,
+      "Precision": 0.9018,
+      "Recall": 0.7344,
+      "F1-score": 0.8095
+    },
+    {
+      "Skenario": "Preprocessing",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.8199,
+      "Precision": 0.6057,
+      "Recall": 0.8017,
+      "F1-score": 0.69
+    },
+    {
+      "Skenario": "Tuning",
+      "Model": "Logistic Regression",
+      "Accuracy": 0.821,
+      "Precision": 0.6078,
+      "Recall": 0.8006,
+      "F1-score": 0.691
+    },
+    {
+      "Skenario": "Direct",
+      "Model": "Random Forest",
+      "Accuracy": 0.9636,
+      "Precision": 0.9619,
+      "Recall": 0.8896,
+      "F1-score": 0.9244
+    },
+    {
+      "Skenario": "Preprocessing",
+      "Model": "Random Forest",
+      "Accuracy": 0.8528,
+      "Precision": 0.8059,
+      "Recall": 0.5418,
+      "F1-score": 0.6479
+    },
+    {
+      "Skenario": "Tuning",
+      "Model": "Random Forest",
+      "Accuracy": 0.8419,
+      "Precision": 0.6571,
+      "Recall": 0.7683,
+      "F1-score": 0.7084
+    },
+    {
+      "Skenario": "Direct",
+      "Model": "Voting (LR+KNN+DT)",
+      "Accuracy": 0.9022,
+      "Precision": 0.9379,
+      "Recall": 0.652,
+      "F1-score": 0.7692
+    },
+    {
+      "Skenario": "Preprocessing",
+      "Model": "Voting (LR+KNN+DT)",
+      "Accuracy": 0.8275,
+      "Precision": 0.6648,
+      "Recall": 0.6253,
+      "F1-score": 0.6444
+    },
+    {
+      "Skenario": "Tuning",
+      "Model": "Voting (LR+KNN+DT)",
+      "Accuracy": 0.8403,
+      "Precision": 0.6584,
+      "Recall": 0.7505,
+      "F1-score": 0.7015
+    }
+  ],
+  "importance": [
+    {
+      "fitur": "support_contact_count",
+      "permutation": 0.25209863940226634,
+      "impurity": 0.42792308104080795
+    },
+    {
+      "fitur": "order_amount_hike_pct",
+      "permutation": 0.08210192818443268,
+      "impurity": 0.18669023704852855
+    },
+    {
+      "fitur": "survey_satisfaction_score",
+      "permutation": 0.0739934610107337,
+      "impurity": 0.18699111140857003
+    },
+    {
+      "fitur": "customer_rating",
+      "permutation": 0.017801645298312675,
+      "impurity": 0.0492350967329983
+    },
+    {
+      "fitur": "package_size",
+      "permutation": 6.768517285479225e-05,
+      "impurity": 0.0062404033954666874
+    },
+    {
+      "fitur": "locker_distance_km",
+      "permutation": -8.01539603597634e-06,
+      "impurity": 0.019807244266064714
+    },
+    {
+      "fitur": "order_value_band",
+      "permutation": -0.00047045629858341045,
+      "impurity": 0.006876548922623228
+    },
+    {
+      "fitur": "delivery_status",
+      "permutation": -0.0006141621738253833,
+      "impurity": 0.0017230891029693485
+    },
+    {
+      "fitur": "account_age_months",
+      "permutation": -0.0007023296254278777,
+      "impurity": 0.015930125527376424
+    },
+    {
+      "fitur": "promised_delivery_days",
+      "permutation": -0.0007928650618077016,
+      "impurity": 0.011092815521980574
+    },
+    {
+      "fitur": "warehouse_processing_hours",
+      "permutation": -0.0008049037890020538,
+      "impurity": 0.022746080110161382
+    },
+    {
+      "fitur": "order_priority",
+      "permutation": -0.0012902944296630415,
+      "impurity": 0.008060334333686532
+    },
+    {
+      "fitur": "delivery_attempts",
+      "permutation": -0.00151537971070842,
+      "impurity": 0.0013167860565490499
+    },
+    {
+      "fitur": "payment_method",
+      "permutation": -0.0021963730314744413,
+      "impurity": 0.008301827877276064
+    },
+    {
+      "fitur": "customer_segment",
+      "permutation": -0.002648276694693308,
+      "impurity": 0.005783922773816976
+    },
+    {
+      "fitur": "product_weight_kg",
+      "permutation": -0.0029197091216253577,
+      "impurity": 0.01771757403695627
+    },
+    {
+      "fitur": "product_category",
+      "permutation": -0.0030292489203342043,
+      "impurity": 0.008844453025543798
+    },
+    {
+      "fitur": "preferred_contact_channel",
+      "permutation": -0.0033566893134850838,
+      "impurity": 0.008262367813087977
+    },
+    {
+      "fitur": "shipping_method",
+      "permutation": -0.0040423249918269955,
+      "impurity": 0.006456901005536153
+    }
+  ],
+  "fitur_num": {
+    "product_weight_kg": {
+      "min": 0.1,
+      "max": 292.6,
+      "median": 0.95
+    },
+    "order_amount_hike_pct": {
+      "min": 11.0,
+      "max": 30.0,
+      "median": 16.3
+    },
+    "account_age_months": {
+      "min": 0.0,
+      "max": 21.0,
+      "median": 9.0
+    },
+    "promised_delivery_days": {
+      "min": 0.0,
+      "max": 15.0,
+      "median": 6.0
+    },
+    "warehouse_processing_hours": {
+      "min": 1.0,
+      "max": 48.0,
+      "median": 12.1
+    },
+    "customer_rating": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 3.0
+    },
+    "delivery_attempts": {
+      "min": 1.0,
+      "max": 3.0,
+      "median": 1.0
+    },
+    "survey_satisfaction_score": {
+      "min": 1.0,
+      "max": 10.0,
+      "median": 6.4
+    },
+    "support_contact_count": {
+      "min": 0.0,
+      "max": 10.0,
+      "median": 1.0
+    },
+    "locker_distance_km": {
+      "min": 0.32,
+      "max": 34.57,
+      "median": 3.3
+    }
+  },
+  "fitur_cat": {
+    "customer_segment": [
+      "consumer",
+      "small business",
+      "enterprise",
+      "premium"
+    ],
+    "order_priority": [
+      "normal",
+      "high",
+      "low",
+      "urgent"
+    ],
+    "delivery_status": [
+      "delivered",
+      "in transit",
+      "delayed",
+      "failed delivery"
+    ],
+    "package_size": [
+      "medium",
+      "small",
+      "large",
+      "oversized"
+    ],
+    "product_category": [
+      "fashion",
+      "electronics",
+      "home & kitchen",
+      "grocery",
+      "beauty",
+      "books",
+      "sports & fitness",
+      "health & personal care",
+      "toys",
+      "office supplies",
+      "automotive",
+      "pet supplies"
+    ],
+    "order_value_band": [
+      "10-49",
+      "100-499",
+      "50-99",
+      "500-999",
+      "1000+"
+    ],
+    "payment_method": [
+      "credit card",
+      "debit card",
+      "paypal",
+      "digital wallet",
+      "bank transfer",
+      "cash on delivery"
+    ],
+    "shipping_method": [
+      "standard",
+      "international",
+      "express",
+      "economy",
+      "same day"
+    ],
+    "preferred_contact_channel": [
+      "app push",
+      "phone",
+      "email",
+      "sms"
+    ]
+  },
+  "rasio_retur_kontak": {
+    "0": 5.7,
+    "1": 13.5,
+    "2": 30.5,
+    "3": 54.5,
+    "4": 75.3,
+    "5": 90.3,
+    "6": 98.1
+  },
+  "versi": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  }
+}
