@@ -132,8 +132,8 @@ with st.sidebar:
         '(kontak dukungan, skor survei, rating).\n'
         '- Skor yang ditampilkan adalah **skor risiko model**, belum dikalibrasi sebagai probabilitas sebenarnya.\n'
         '- Fitur penting menunjukkan apa yang dipakai model, **bukan sebab-akibat**.\n'
-        '- F1 sekitar 0,71 adalah batas realistis pada data ini, bukan 0,9+. Nilai setinggi itu hanya dicapai jika '
-        'kolom `return_reason` (bocoran data) ikut dipakai.')
+        '- F1 sekitar 0,71 diukur pada data uji yang bebas kebocoran. Skor 0,9+ pada skenario Direct berasal dari '
+        'kebocoran data (`return_reason`) dan baris duplikat, sehingga tidak mencerminkan performa nyata.')
 
 # ----------------------------------------------------------------------------- halaman utama
 st.title('📦 Prediksi Pengajuan Retur Pesanan E-Commerce')
@@ -237,9 +237,10 @@ with tab_performa:
     with kanan:
         st.markdown('**Perbandingan 9 model**')
         banding = pd.DataFrame(meta['perbandingan'])
-        st.dataframe(banding, hide_index=True, width='stretch')
+        st.dataframe(banding.style.format({c: '{:.4f}' for c in ['Accuracy', 'Precision', 'Recall', 'F1-score']}),
+             hide_index=True, width='stretch')
         st.caption('Skenario Direct memuat kebocoran data (return_reason) dan duplikat, sehingga skornya tinggi tetapi '
                    'tidak mencerminkan performa pada pesanan baru. Pemilihan model memakai skenario Preprocessing dan Tuning.')
     pv = banding.pivot(index='Model', columns='Skenario', values='F1-score')[['Direct', 'Preprocessing', 'Tuning']]
     st.markdown('**F1-score per skenario**')
-    st.bar_chart(nama_variabel_mu, stack=False)
+    st.bar_chart(pv, stack=False)
