@@ -242,4 +242,4 @@ with tab_performa:
                    'tidak mencerminkan performa pada pesanan baru. Pemilihan model memakai skenario Preprocessing dan Tuning.')
     pv = banding.pivot(index='Model', columns='Skenario', values='F1-score')[['Direct', 'Preprocessing', 'Tuning']]
     st.markdown('**F1-score per skenario**')
-    st.bar_chart(pv)
+    st.bar_chart(nama_variabel_mu, stack=False)
